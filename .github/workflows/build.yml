@@ -4,16 +4,16 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: Soptik1290/async-warp
+      - name: Clone
+        shell: bash
+        run: git clone --depth 1 https://github.com/Soptik1290/async-warp src
       - uses: ilammy/msvc-dev-cmd@v1
-      - run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build --config Release
+      - run: cmake -S src -B src/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build src/build --config Release
       - uses: actions/upload-artifact@v4
         with:
           name: AsyncWarp
           path: |
-            build/AsyncWarp.exe
-            build/AsyncWarpTestScene.exe
-            build/shaders
+            src/build/AsyncWarp.exe
+            src/build/AsyncWarpTestScene.exe
+            src/build/shaders
